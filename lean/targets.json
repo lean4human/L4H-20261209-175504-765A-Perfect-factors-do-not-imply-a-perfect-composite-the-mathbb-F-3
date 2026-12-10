@@ -24,6 +24,30 @@
           "value": "它表明主定理的逆命题不成立:三个因子均完美并不给出完美的复合,因此 c3 的六展平判据不能加强为复合的完全完美。\n\n这是直接计算。验证 $F$ 的四列中任意两列给出双射即知 $F$ 完美,把三个 $F$ 沿三角形复合即得上述 $U$ 的显式公式。投影到 $(x,z,q)$ 把 $(x,y,z)$ 映为 $(x,z,2x-z)$,与 $y$ 无关,故不是单射。"
         }
       },
+      "review": {
+        "boundary_cases": "A single explicit instance.",
+        "correspondence": {
+          "conclusion": "The graph of $F$ is an index-one $\\OA(9,4,3,2)$ (so $F$ is perfect), but the graph of $U$ with $A=B=C=F$ is not an index-one strength-three array (its projection onto $(x,z,q)$ is not injective).",
+          "correspondence": "pwF3 is F(a,b) = (a+b, a-b) on ZMod 3, with ring subtraction rather than truncated subtraction. The proposition asserts that F's graph is an index-one OA(9,4,3,2) and that the composite graph with A = B = C = F is not index-one strength-three. That is exactly the source's example: F is bijective and Latin, and the projection onto (x,z,q) of U = (x+y+z, 2x−z, −2y+z) is not injective. It is a closed, decidable statement, labelled correctly as an other_result illustrating that perfect factors do not give a perfect composite.",
+          "definitions": "$F:\\mathbb F_3^2\\to\\mathbb F_3^2$, $F(a,b)=(a+b,a-b)$. Composite $U=C^{(23)}B^{(13)}A^{(12)}$ with $A=B=C=F$, and graphs and index-one OA as in c1.",
+          "hypotheses": "None.",
+          "reviewer": "site-review-wuHMzCCGmlRy1TILssGYt7XltAXFOtTwaoLFrxx0xZI",
+          "scope": "Original curated target direct-81c4424598b3b8990326dd36 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Over the alphabet $X=\\mathbb F_3=\\mathbb Z/3$, let $F(a,b)=(a+b,\\,a-b)$ and take $A=B=C=F$, with the composite $U=C^{(23)}B^{(13)}A^{(12)}$, graphs and index-one orthogonal arrays as in c1. Then the graph of $F$ is an index-one $\\mathrm{OA}(9,4,3,2)$ (so $F$ is perfect), but the graph of $U$ is not an index-one strength-three array: explicitly $U(x,y,z)=(x+y+z,\\,2x-z,\\,-2y+z)$, and the projection onto the columns $(x,z,q)$ is not injective."
+        },
+        "dependencies": "Direct computation: $U(x,y,z)=(x+y+z,2x-z,-2y+z)$.",
+        "domains": "Alphabet $X=\\mathbb F_3=\\mathbb Z/3$.",
+        "evidence": {
+          "audit_sha256": "09f0abebe129536acf4d364aa2cb760b2a1e3646d2a2f1ee90b9682b0c4cb884",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d4819f40c2527fefde09d5d7d2aeaae326cdc6c316fc3d5e6e99995c954d33b9"
+        },
+        "nonvacuity": "A concrete closed statement, so it cannot hold vacuously.",
+        "preparer": "site-publication-6f4eb48ad5e484f10610de139c49e960c9d02298",
+        "reviewer": "site-review-wuHMzCCGmlRy1TILssGYt7XltAXFOtTwaoLFrxx0xZI",
+        "source_sha256": "07b42004b970793743d3a3be05703973087915e07c2dbf179d049fbfa6ffc634",
+        "target_digest": "c4cf0745b0c1edcbb76cbcb1e4e5d9943069681c2b614ff557b303a159f5c9da"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "6f4eb48ad5e484f10610de139c49e960c9d02298",
         "sha256": "07b42004b970793743d3a3be05703973087915e07c2dbf179d049fbfa6ffc634"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c4cf0745b0c1edcbb76cbcb1e4e5d9943069681c2b614ff557b303a159f5c9da"
     }
   }
