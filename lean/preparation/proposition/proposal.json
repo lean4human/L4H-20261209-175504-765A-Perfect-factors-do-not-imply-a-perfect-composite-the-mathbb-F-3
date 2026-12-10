@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Over the alphabet $X=\\mathbb F_3=\\mathbb Z/3$, let $F(a,b)=(a+b,\\,a-b)$ and take $A=B=C=F$, with the composite $U=C^{(23)}B^{(13)}A^{(12)}$, graphs and index-one orthogonal arrays as in c1. Then the graph of $F$ is an index-one $\\mathrm{OA}(9,4,3,2)$ (so $F$ is perfect), but the graph of $U$ is not an index-one strength-three array: explicitly $U(x,y,z)=(x+y+z,\\,2x-z,\\,-2y+z)$, and the projection onto the columns $(x,z,q)$ is not injective.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source eq. (circuit)/(wires): A(x,y)=(u,v), B(u,z)=(p,w), C(v,w)=(q,r),\n-- U(x,y,z)=(p,q,r), i.e. U = C^{(23)} B^{(13)} A^{(12)}.\ndef pwComposite {X : Type} (A B C : X × X → X × X) (x y z : X) : X × X × X :=\n  ((B ((A (x, y)).1, z)).1,\n   (C ((A (x, y)).2, (B ((A (x, y)).1, z)).2)).1,\n   (C ((A (x, y)).2, (B ((A (x, y)).1, z)).2)).2)\n\n-- The graph of U: one row (x,y,z,p,q,r) per input triple.\ndef pwCircuitRow {X : Type} (A B C : X × X → X × X) (t : X × X × X) : Fin 6 → X :=\n  ![t.1, t.2.1, t.2.2,\n    (pwComposite A B C t.1 t.2.1 t.2.2).1,\n    (pwComposite A B C t.1 t.2.1 t.2.2).2.1,\n    (pwComposite A B C t.1 t.2.1 t.2.2).2.2]\n\n-- The graph of a map F : X^2 → X^2: rows (a,b,F_1(a,b),F_2(a,b)).\ndef pwGateRow {X : Type} (F : X × X → X × X) (t : X × X) : Fin 4 → X :=\n  ![t.1, t.2, (F t).1, (F t).2]\n\n-- Index-one strength-s orthogonal array.\ndef pwIsIndexOneOA {R X : Type} (n s : ℕ) (row : R → Fin n → X) : Prop :=\n  ∀ e : Fin s ↪ Fin n, Function.Bijective (fun r : R => fun i : Fin s => row r (e i))\n\n-- The source's ternary gate F(a,b) = (a+b, a-b) over F_3.\ndef pwF3 (t : ZMod 3 × ZMod 3) : ZMod 3 × ZMod 3 := (t.1 + t.2, t.1 - t.2)\n\ndef wishpool_target_prop : Prop :=\n  pwIsIndexOneOA 4 2 (pwGateRow pwF3) ∧\n    ¬ pwIsIndexOneOA 6 3 (pwCircuitRow pwF3 pwF3 pwF3)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-6f4eb48ad5e484f10610de139c49e960c9d02298",
+  "reading": {
+    "en": {
+      "contribution": "This is a direct computation. Verifying that the four columns of $F$ give a bijection on any two of them shows $F$ is perfect, and composing three copies of $F$ along the triangle gives the explicit formula for $U$ above. The projection onto $(x,z,q)$ sends $(x,y,z)$ to $(x,z,2x-z)$, which does not depend on $y$, so it is not injective.",
+      "credit": "Example by Ma and Zhang; the gate is the four-column array of Pozsgay–Wanless Table 1.",
+      "motivation": "It shows that the converse of the main theorem fails: perfection of all three factors does not give a perfect composite, so the six-flattening criterion of c3 cannot be strengthened to full perfection of the composite.",
+      "statement": "Over the alphabet $X=\\mathbb F_3=\\mathbb Z/3$, let $F(a,b)=(a+b,\\,a-b)$ and take $A=B=C=F$, with the composite $U=C^{(23)}B^{(13)}A^{(12)}$, graphs and index-one orthogonal arrays as in c1. Then the graph of $F$ is an index-one $\\mathrm{OA}(9,4,3,2)$ (so $F$ is perfect), but the graph of $U$ is not an index-one strength-three array: explicitly $U(x,y,z)=(x+y+z,\\,2x-z,\\,-2y+z)$, and the projection onto the columns $(x,z,q)$ is not injective.",
+      "title": "Perfect factors do not imply a perfect composite: the $\\mathbb F_3$ counterexample"
+    },
+    "zh": {
+      "contribution": "这是直接计算。验证 $F$ 的四列中任意两列给出双射即知 $F$ 完美,把三个 $F$ 沿三角形复合即得上述 $U$ 的显式公式。投影到 $(x,z,q)$ 把 $(x,y,z)$ 映为 $(x,z,2x-z)$,与 $y$ 无关,故不是单射。",
+      "credit": "该例由 Ma 与 Zhang 给出;该门即 Pozsgay–Wanless 表 1 中的四列阵列。",
+      "motivation": "它表明主定理的逆命题不成立:三个因子均完美并不给出完美的复合,因此 c3 的六展平判据不能加强为复合的完全完美。",
+      "statement": "取字母表 $X=\\mathbb F_3=\\mathbb Z/3$,令 $F(a,b)=(a+b,\\,a-b)$,取 $A=B=C=F$,复合 $U=C^{(23)}B^{(13)}A^{(12)}$,图与指标一正交阵列的定义同 c1。则 $F$ 的图是指标一的 $\\mathrm{OA}(9,4,3,2)$(即 $F$ 完美),但 $U$ 的图不是指标一、强度三的阵列:具体地 $U(x,y,z)=(x+y+z,\\,2x-z,\\,-2y+z)$,且在列 $(x,z,q)$ 上的投影不是单射。",
+      "title": "因子完美并不蕴含复合完美:$\\mathbb F_3$ 反例"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175504-765A-Perfect-factors-do-not-imply-a-perfect-composite-the-mathbb-F-3",
+  "review_scope": {
+    "boundary_cases": "A single explicit instance.",
+    "correspondence": {
+      "conclusion": "The graph of $F$ is an index-one $\\OA(9,4,3,2)$ (so $F$ is perfect), but the graph of $U$ with $A=B=C=F$ is not an index-one strength-three array (its projection onto $(x,z,q)$ is not injective).",
+      "correspondence": "pwF3 is F(a,b) = (a+b, a-b) on ZMod 3, with ring subtraction rather than truncated subtraction. The proposition asserts that F's graph is an index-one OA(9,4,3,2) and that the composite graph with A = B = C = F is not index-one strength-three. That is exactly the source's example: F is bijective and Latin, and the projection onto (x,z,q) of U = (x+y+z, 2x−z, −2y+z) is not injective. It is a closed, decidable statement, labelled correctly as an other_result illustrating that perfect factors do not give a perfect composite.",
+      "definitions": "$F:\\mathbb F_3^2\\to\\mathbb F_3^2$, $F(a,b)=(a+b,a-b)$. Composite $U=C^{(23)}B^{(13)}A^{(12)}$ with $A=B=C=F$, and graphs and index-one OA as in c1.",
+      "hypotheses": "None.",
+      "reviewer": "site-review-wuHMzCCGmlRy1TILssGYt7XltAXFOtTwaoLFrxx0xZI",
+      "scope": "Original curated target direct-81c4424598b3b8990326dd36 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Over the alphabet $X=\\mathbb F_3=\\mathbb Z/3$, let $F(a,b)=(a+b,\\,a-b)$ and take $A=B=C=F$, with the composite $U=C^{(23)}B^{(13)}A^{(12)}$, graphs and index-one orthogonal arrays as in c1. Then the graph of $F$ is an index-one $\\mathrm{OA}(9,4,3,2)$ (so $F$ is perfect), but the graph of $U$ is not an index-one strength-three array: explicitly $U(x,y,z)=(x+y+z,\\,2x-z,\\,-2y+z)$, and the projection onto the columns $(x,z,q)$ is not injective."
+    },
+    "dependencies": "Direct computation: $U(x,y,z)=(x+y+z,2x-z,-2y+z)$.",
+    "domains": "Alphabet $X=\\mathbb F_3=\\mathbb Z/3$.",
+    "nonvacuity": "A concrete closed statement, so it cannot hold vacuously.",
+    "preparer": "site-publication-6f4eb48ad5e484f10610de139c49e960c9d02298",
+    "reviewer": "site-review-wuHMzCCGmlRy1TILssGYt7XltAXFOtTwaoLFrxx0xZI",
+    "source_sha256": "07b42004b970793743d3a3be05703973087915e07c2dbf179d049fbfa6ffc634",
+    "target_digest": "c4cf0745b0c1edcbb76cbcb1e4e5d9943069681c2b614ff557b303a159f5c9da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 17114..17187 sha256 3f138ca0fdda1484c09bb49fb44732cddb08f45cdc5c287442c3620607ddea4e; quote_2: bytes 17488..17568 sha256 c65bceffb9faa285c94849a68cd96a4532cee936ca51c2381fa5acc905e092e1",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23903312\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23903313\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 18509, \"sha256\": \"827ec27485b7e22ccc9dcc2565101df9820fff8639f2791e4931040902c2e6c8\", \"url\": \"/api/v1/collected-papers/pozsgay-wanless-nonlinear-classical-factors/files/source?version=2\"}, \"work\": \"pozsgay-wanless-nonlinear-classical-factors\"}",
+    "revision": "6f4eb48ad5e484f10610de139c49e960c9d02298",
+    "sha256": "07b42004b970793743d3a3be05703973087915e07c2dbf179d049fbfa6ffc634"
+  },
+  "source_digest": "07b42004b970793743d3a3be05703973087915e07c2dbf179d049fbfa6ffc634",
+  "sources": {
+    "README.md": {
+      "sha256": "07b42004b970793743d3a3be05703973087915e07c2dbf179d049fbfa6ffc634"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source eq. (circuit)/(wires): A(x,y)=(u,v), B(u,z)=(p,w), C(v,w)=(q,r),\n-- U(x,y,z)=(p,q,r), i.e. U = C^{(23)} B^{(13)} A^{(12)}.\ndef pwComposite {X : Type} (A B C : X × X → X × X) (x y z : X) : X × X × X :=\n  ((B ((A (x, y)).1, z)).1,\n   (C ((A (x, y)).2, (B ((A (x, y)).1, z)).2)).1,\n   (C ((A (x, y)).2, (B ((A (x, y)).1, z)).2)).2)\n\n-- The graph of U: one row (x,y,z,p,q,r) per input triple.\ndef pwCircuitRow {X : Type} (A B C : X × X → X × X) (t : X × X × X) : Fin 6 → X :=\n  ![t.1, t.2.1, t.2.2,\n    (pwComposite A B C t.1 t.2.1 t.2.2).1,\n    (pwComposite A B C t.1 t.2.1 t.2.2).2.1,\n    (pwComposite A B C t.1 t.2.1 t.2.2).2.2]\n\n-- The graph of a map F : X^2 → X^2: rows (a,b,F_1(a,b),F_2(a,b)).\ndef pwGateRow {X : Type} (F : X × X → X × X) (t : X × X) : Fin 4 → X :=\n  ![t.1, t.2, (F t).1, (F t).2]\n\n-- Index-one strength-s orthogonal array.\ndef pwIsIndexOneOA {R X : Type} (n s : ℕ) (row : R → Fin n → X) : Prop :=\n  ∀ e : Fin s ↪ Fin n, Function.Bijective (fun r : R => fun i : Fin s => row r (e i))\n\n-- The source's ternary gate F(a,b) = (a+b, a-b) over F_3.\ndef pwF3 (t : ZMod 3 × ZMod 3) : ZMod 3 × ZMod 3 := (t.1 + t.2, t.1 - t.2)\n\ndef wishpool_target_prop : Prop :=\n  pwIsIndexOneOA 4 2 (pwGateRow pwF3) ∧\n    ¬ pwIsIndexOneOA 6 3 (pwCircuitRow pwF3 pwF3 pwF3)\n",
+    "state": "preparing",
+    "target_digest": "c4cf0745b0c1edcbb76cbcb1e4e5d9943069681c2b614ff557b303a159f5c9da"
+  },
+  "target_id": "proposition"
+}
